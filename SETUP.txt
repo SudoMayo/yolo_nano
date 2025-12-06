@@ -1,0 +1,164 @@
+====================================================
+SETUP GUIDE - YOLO Nano Video Detector
+====================================================
+
+This guide walks you through installation step-by-step.
+No prior programming experience needed!
+
+
+WINDOWS USERS
+====================================================
+
+1) Install Python 3.11
+   - Visit: https://www.python.org/downloads/
+   - Download "Python 3.11.x" (Latest)
+   - Run installer
+   - ⚠️ IMPORTANT: Check "Add Python to PATH" before clicking Install
+   - Click Install Now
+
+2) Open PowerShell
+   - Press: Windows Key + X
+   - Click: Windows PowerShell (Admin)
+
+3) Navigate to project folder
+   Type: cd path\to\yolo\folder
+   Press: Enter
+
+4) Install dependencies
+   Type: pip install -r requirements.txt
+   Press: Enter
+   Wait for download/installation (~2-5 minutes)
+
+5) Test it works
+   Type: python yolo_nano_v1.py --help
+   Press: Enter
+   You should see the help message
+
+6) Run on your video
+   Type: python yolo_nano_v1.py --input "C:\Users\Anshul\Desktop\reb\project_video_anshul.mp4" --output "C:\Users\Anshul\Desktop\yolo\output.mp4"
+   Press: Enter
+
+7) Wait for processing
+   - First run: 2-3 minutes (downloads AI model ~6MB)
+   - Next runs: 5-30 minutes depending on video length (CPU only)
+   - You'll see progress on screen
+
+8) Find your output video
+   Location: C:\Users\Anshul\Desktop\yolo\output.mp4
+   Open with: Windows Media Player or VLC
+
+
+macOS USERS
+====================================================
+
+1) Install Python 3.11
+   Option A (Recommended - Easy):
+   - Visit: https://www.python.org/downloads/
+   - Download macOS installer
+   - Run installer and follow steps
+   
+   Option B (Advanced - Homebrew):
+   - Open Terminal
+   - Type: brew install python@3.11
+
+2) Open Terminal
+   - Press: Cmd + Space
+   - Type: Terminal
+   - Press: Enter
+
+3) Navigate to project folder
+   Type: cd path/to/yolo/folder
+   Press: Enter
+
+4) Install dependencies
+   Type: python3 -m pip install -r requirements.txt
+   Press: Enter
+   Wait for download/installation (~2-5 minutes)
+
+5) Test it works
+   Type: python3 yolo_nano_v1.py --help
+   Press: Enter
+   You should see the help message
+
+6) Run on your video
+   Type: python3 yolo_nano_v1.py --input "~/Desktop/reb/project_video_anshul.mp4" --output "~/Desktop/yolo/output.mp4"
+   Press: Enter
+
+7) Wait for processing
+   - First run: 2-3 minutes (downloads AI model ~6MB)
+   - Next runs: 5-30 minutes depending on video length (CPU only)
+   - You'll see progress on screen
+
+8) Find your output video
+   Location: ~/Desktop/yolo/output.mp4
+   Open with: QuickTime or VLC
+
+
+OPTIONAL: Enable Pose Detection
+====================================================
+
+If you want to see human skeletons/poses in the video:
+
+1) Install MediaPipe
+   Windows: pip install mediapipe
+   macOS:   pip3 install mediapipe
+
+2) Run with --pose flag
+   Windows: python yolo_nano_v1.py --input "video.mp4" --output "output.mp4" --pose
+   macOS:   python3 yolo_nano_v1.py --input "video.mp4" --output "output.mp4" --pose
+
+
+OPTIONAL: GPU Acceleration (Advanced)
+====================================================
+
+If you have an NVIDIA GPU and want faster processing:
+
+1) Visit: https://pytorch.org/get-started/locally/
+2) Select your system and copy the installation command
+3) Install in terminal: (paste the command)
+4) Run script normally - it will auto-use GPU
+
+
+QUICK REFERENCE
+====================================================
+
+Basic command:
+  python yolo_nano_v1.py --input "video.mp4" --output "output.mp4"
+
+With higher accuracy:
+  python yolo_nano_v1.py --input "video.mp4" --output "output.mp4" --conf 0.5
+
+With pose detection:
+  python yolo_nano_v1.py --input "video.mp4" --output "output.mp4" --pose
+
+
+COMMON ERRORS & FIXES
+====================================================
+
+Error: "ModuleNotFoundError: No module named 'cv2'"
+Fix: pip install -r requirements.txt
+
+Error: "Python not found" or "'python' is not recognized"
+Fix: 
+  - Windows: Reinstall Python and check "Add Python to PATH"
+  - macOS: Use python3 instead of python
+
+Error: "Cannot open video"
+Fix: 
+  - Check file path is correct
+  - Use forward slashes / or double backslashes \\
+  - Supported formats: .mp4 .avi .mov .mkv .flv
+
+Error: "Failed to open video writer"
+Fix: Try using .avi extension instead of .mp4
+
+
+NEED HELP?
+====================================================
+
+1) Check README.md for more examples
+2) Verify you followed all steps above
+3) Make sure Python is version 3.8 or higher: python --version
+4) Try running: python yolo_nano_v1.py --help
+
+Happy detecting! 🎥✨

@@ -1,0 +1,105 @@
+=================================================================
+START HERE — Quick commands, customization, and troubleshooting
+=================================================================
+
+Overview
+--------
+This file contains the exact commands and small edits beginners will need:
+ - How to run the script on Windows and macOS
+ - How to tweak visual appearance (box color, thickness, font)
+ - Troubleshooting steps and quick fixes
+
+Run the script
+--------------
+From the project folder (where `yolo_nano_v1.py` and `requirements.txt` live):
+
+Windows (PowerShell):
+```powershell
+cd path\to\yolo\folder
+pip install -r requirements.txt
+python yolo_nano_v1.py --input "path\to\video.mp4" --output "path\to\output.mp4"
+```
+
+macOS / Linux (Terminal):
+```bash
+cd /path/to/yolo/folder
+pip3 install -r requirements.txt
+python3 yolo_nano_v1.py --input "/path/to/video.mp4" --output "/path/to/output.mp4"
+```
+
+Notes:
+ - `--input` can be a file or a folder (script will auto-detect the first video file inside a folder).
+ - `--output` can be a filename (path/to/out.mp4) or a directory (script will create `INPUTNAME_detected.mp4`).
+
+Customize box color, thickness, font
+----------------------------------
+If you want to change the bounding box color, label font size, or thickness, edit the `draw_detection_box()` function in `yolo_nano_v1.py`.
+
+Open `yolo_nano_v1.py` and find this function near the top:
+
+```python
+def draw_detection_box(frame, x1, y1, x2, y2, label, confidence):
+    # Change this color tuple (B,G,R) to your preferred color
+    color = (0, 255, 0)  # green by default
+    thickness = 2
+    ...
+```
+
+Examples (B,G,R tuples):
+ - Blue: `(255, 0, 0)`
+ - Red:  `(0, 0, 255)`
+ - Yellow: `(0, 255, 255)`
+
+Change font size and text background by editing `font_scale` and the rectangle coordinates in the same function.
+
+Advanced: add a command-line option (optional)
+-------------------------------------------
+If you want to expose color choice as a CLI flag, add an argparse argument at the bottom and pass it into `process_video()` — but for simplicity the README shows the quick-edit method.
+
+Pose detection
+--------------
+To enable pose (skeleton) drawing you need `mediapipe` installed:
+
+```bash
+pip install mediapipe
+```
+
+Run with:
+```bash
+python yolo_nano_v1.py --input "video.mp4" --output "out.mp4" --pose
+```
+
+Troubleshooting — common issues
+-------------------------------
+
+1) ModuleNotFoundError: No module named 'ultralytics' or 'cv2'
+   - Solution: `pip install -r requirements.txt`
+
+2) "Cannot open video" or script cannot find your input
+   - Check that the path is correct and the file exists
+   - If using a folder, ensure it contains a supported video file (.mp4/.mov/.avi/.mkv)
+
+3) "Failed to open video writer"
+   - Try changing the `--output` filename extension to `.avi`
+   - Make sure you have write permission to the output folder
+
+4) Very slow processing / first-run delay
+   - First run downloads model weights (small ~6MB) — this is expected
+   - Running on CPU is slower; for large videos consider GPU (install CUDA-enabled PyTorch)
+
+5) I changed code but nothing changed when running
+   - Make sure you're editing the same `yolo_nano_v1.py` file in the project folder
+   - Restart the terminal (or deactivate/activate venv) if using a virtual environment
+
+Quick edits checklist
+---------------------
+ - Edit colors/thickness: change `color` and `thickness` in `draw_detection_box()`
+ - Change confidence threshold: run with `--conf 0.35` (higher removes weak detections)
+ - Enable pose: install `mediapipe` and add `--pose`
+
+If you want, I can add a small CLI flag for color and thickness so people don't need to edit the file; tell me if you'd like that change and I'll implement it.
+
+That's it — this file complements the `README.md` and `SETUP.txt` and contains the exact commands and small edits beginners need.
+
+Happy detecting! 🎥
+

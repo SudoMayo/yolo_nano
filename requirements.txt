@@ -1,0 +1,12 @@
+# Minimal dependencies for YOLO Nano detection
+
+# Core packages
+ultralytics>=8.0.0        # YOLO models
+opencv-python>=4.7.0      # Video processing
+numpy>=1.24.0             # Numerical computing
+
+# Optional: For pose detection (uncomment to use)
+# mediapipe>=0.10.0
+
+# Note: PyTorch is automatically installed by ultralytics
+# For GPU support, see: https://pytorch.org/get-started/locally/
